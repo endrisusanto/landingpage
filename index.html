@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Digital Interaktif - Endri Susanto | SQA Engineer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+<div id="scroll-progress-bar"></div>    
+    <aside id="pet-container" role="status" aria-live="polite">
+        <i id="pet-icon" class="fas fa-robot"></i>
+        <div id="pet-speech-bubble">Halo! Selamat datang di profil Endri.</div>
+    </aside>
+    
+    <button id="dark-mode-toggle" aria-label="Toggle Dark Mode" class="floating-btn">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <main class="container" id="main-content">
+        
+        <header class="header" data-aos="fade-down"> 
+            <hgroup>
+                <h1>Endri Susanto</h1>
+                <p class="quote">"Choose a job you love, and you will never have to work a day in your life."</p>
+            </hgroup>
+            
+            <address class="contact-details">
+                <p>📍 North Cikarang, West Java, Indonesia</p>
+                <div class="contact-info">
+                    <p>🏠 Perumahan Grand Cikarang City 2 Blok F8 No. 05</p>
+                    <p>📞 085338546646 (Mobile)</p>
+                    <p>📧 <a href="mailto:endrisusantosekarang@gmail.com">endrisusantosekarang@gmail.com</a></p>
+                    <p><a href="https://www.linkedin.com/in/endrisusanto" target="_blank">🔗 LinkedIn Profile</a></p>
+                </div>
+            </address>
+        </header>
+
+        <hr role="separator">
+
+        <section class="section" data-aos="fade-up" aria-labelledby="summary-title">
+            <h2 class="section-title" id="summary-title">🙋‍♂️ Ringkasan (Summary)</h2>
+            <div class="callout" role="definition">
+                <p>Innovative and experienced Software Quality Assurance Engineer with a consistent track record in the electrical and electronic manufacturing industry. Proficient in Computer Science, IT, Automation, Office Administration, and Web Applications. I am a tech-savvy engineering professional focused on implementing cutting-edge technology, holding an Associate Degree in Electrical and Electronics Engineering from Universitas Diponegoro.</p>
+            </div>
+        </section>
+
+        <section class="section" data-aos="fade-up" aria-labelledby="experience-title">
+            <h2 class="section-title" id="experience-title">💼 Pengalaman (Experience)</h2>
+
+            <article class="job-item">
+                <hgroup>
+                    <h3 class="job-title">Software Quality Engineer | Product Engineer</h3>
+                    <p class="job-company">Samsung Electronics</p>
+                </hgroup>
+                <time class="job-details" datetime="2016-01">January 2016 - Present (9 years 10 months)</time>
+                <ul role="list">
+                    <li>A Software Quality Assurance (SQA) Engineer's role in the AOSP Compatibility Test Suite involves ensuring that the software adheres to quality standards and specifications set by the AOSP.</li>
+                    <li>This includes designing and executing test cases, identifying and documenting software defects, and collaborating with the development team to resolve issues.</li>
+                    <li>SQA Engineers also play a crucial role in maintaining and improving testing processes to ensure the overall quality and compatibility of the Android platform across various devices.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="section" data-aos="fade-up" aria-labelledby="education-title">
+            <h2 class="section-title" id="education-title">🎓 Pendidikan (Education)</h2>
+
+            <article class="edu-item">
+                <h3 class="edu-title">Associate's degree, Electrical and Electronics Engineering</h3>
+                <p class="edu-details">**Diponegoro University** (<time datetime="2012">2012</time>-<time datetime="2015">2015</time>)</p>
+            </article>
+
+            <article class="edu-item">
+                <h3 class="edu-title">High School Diploma, Automation Engineer Technology/Technician</h3>
+                <p class="edu-details">**SMK Negeri 2 Pati** (<time datetime="2009-05">May 2009</time> - <time datetime="2012-07">July 2012</time>)</p>
+            </article>
+        </section>
+
+        <div class="side-by-side-section" data-aos="fade-up">
+            <section class="skills-section" aria-labelledby="skills-title">
+                <h2 class="section-title" id="skills-title">🛠️ Keahlian Utama (Top Skills)</h2>
+                <ul role="list" class="tag-list">
+                    <li class="skill-tag">Pemecahan Masalah Kreatif</li>
+                    <li class="skill-tag">Testing</li>
+                    <li class="skill-tag">SQL</li>
+                </ul>
+            </section>
+
+            <section class="cert-lang-section" aria-labelledby="cert-title">
+                <h2 class="section-title" id="cert-title">🏅 Sertifikasi (Certifications)</h2>
+                <ul role="list" class="tag-list">
+                    <li class="skill-tag">Leading with Vision</li>
+                    <li class="skill-tag">Talent Management</li>
+                    <li class="skill-tag">Developing Managers in Organizations</li>
+                </ul>
+            </section>
+        </div>
+        
+        <section class="section" data-aos="fade-up" aria-labelledby="lang-title">
+            <h2 class="section-title" id="lang-title">🌍 Bahasa (Languages)</h2>
+            <div class="language-item">English <span class="level">(Professional Working)</span></div>
+            <div class="language-item">Bahasa Korea <span class="level">(Elementary)</span></div>
+        </section>
+
+        <section class="section guestbook-section" data-aos="fade-up" aria-labelledby="guestbook-title">
+            <h2 class="section-title" id="guestbook-title">✍️ Buku Tamu (Guestbook)</h2>
+            
+            <div class="guestbook-card">
+                <h3>Tinggalkan Pesan Anda!</h3>
+                <form id="guestbook-form" method="POST" action="#">
+                    <div class="form-group">
+                        <label for="name">Nama Anda:</label>
+                        <input type="text" id="name" name="name" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Pesan / Kesan:</label>
+                        <textarea id="message" name="message" rows="4" required aria-required="true"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Kirim Pesan</button>
+                    <p id="form-status" class="status-message" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div class="guestbook-entries">
+                <h3>Pesan dari Pengunjung Lain</h3>
+                <div id="entries-list" role="feed">
+                    <p class="loading-message">Memuat pesan...</p>
+                    </div>
+            </div>
+        </section>
+        
+    </main> 
+    
+    <script src="script.js"></script>
+</body>
+</html>

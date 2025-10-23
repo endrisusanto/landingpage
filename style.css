@@ -1,0 +1,427 @@
+/* Variabel Warna */
+:root {
+    /* Light Mode */
+    --primary-color: #007bff; /* Biru Primer */
+    --text-color: #343a40;
+    --light-bg: #f0f4f8; /* Background utama soft */
+    --secondary-text: #6c757d;
+    --card-bg: #ffffff; /* Warna card */
+    --border-color: #e9ecef;
+    --pet-bg: #ffeb3b; /* Warna detail Pet (Robot mata kuning) */
+    --pet-primary: #007bff; /* Warna badan Pet (Biru) */
+    --floating-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    --pet-glow: #ffeb3b; /* Warna glow Pet */
+}
+
+/* Dark Mode: Menggunakan Dark Grey (Abu-abu Gelap) */
+.dark-mode {
+    --primary-color: #A9D1FF; /* Biru muda agar kontras */
+    --text-color: #f8f9fa;
+    --light-bg: #1e1e1e; /* Background utama Dark Grey */
+    --secondary-text: #adb5bd;
+    --card-bg: #2d2d2d; /* Card background slightly darker grey */
+    --border-color: #444444;
+    --pet-bg: #ff6e40; /* Pet detail (Oranye) */
+    --pet-primary: #A9D1FF; /* Pet badan (Biru muda) */
+    --floating-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    --pet-glow: #ff6e40;
+    background-color: #1e1e1e;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--light-bg);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.5s, color 0.5s;
+}
+
+/* ======================================================= */
+/* LOADING BAR SCROLL (RAINBOW CAT STYLE) */
+/* ======================================================= */
+#scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%; /* Lebar akan diatur oleh JavaScript */
+    height: 6px;
+    z-index: 10001; /* Di atas segalanya */
+    
+    /* Gaya Rainbow Nyan Cat */
+    background: linear-gradient(
+        90deg, 
+        #ff0000, 
+        #ff7f00, 
+        #ffff00, 
+        #00ff00, 
+        #0000ff, 
+        #4b0082, 
+        #9400d3
+    );
+    background-size: 200% 100%;
+    animation: rainbowScroll 5s linear infinite;
+    transition: width 0.1s linear; /* Transisi halus */
+}
+
+@keyframes rainbowScroll {
+    0% { background-position: 100% 0; }
+    100% { background-position: 0% 0; }
+}
+
+/* Accessibility: Skip to Content */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary-color);
+    color: white;
+    padding: 8px;
+    z-index: 10000;
+    transition: top 0.3s;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* Struktur Konten (Full-Width) */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    background-color: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    padding-bottom: 50px;
+    transition: background-color 0.5s, box-shadow 0.5s;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 30px 0;
+}
+
+/* Header */
+.header {
+    background-color: var(--card-bg);
+    margin: 0 -40px;
+    padding: 60px 40px 30px 40px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.5s, box-shadow 0.5s;
+}
+
+.header h1 {
+    font-size: 3.8em;
+    font-weight: 800;
+    margin-bottom: 5px;
+    color: var(--primary-color);
+    letter-spacing: -1px;
+    animation: fadeIn 1.5s ease-out;
+}
+
+.header .quote {
+    font-style: italic;
+    font-size: 1em;
+    color: var(--secondary-text);
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.contact-info a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contact-details p {
+    margin: 5px 0;
+    font-size: 0.9em;
+    color: var(--secondary-text);
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 1.6em;
+    font-weight: 700;
+    color: var(--text-color);
+    padding-bottom: 10px;
+    margin-top: 50px;
+    margin-bottom: 25px;
+    border-bottom: 3px solid var(--primary-color);
+    display: inline-block; 
+}
+
+/* Callout Block */
+.callout {
+    background: var(--card-bg); 
+    border-left: 5px solid var(--primary-color);
+    padding: 20px;
+    border-radius: 6px;
+    line-height: 1.7;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Pengalaman & Pendidikan (Timeline Look) */
+.job-item, .edu-item {
+    margin-bottom: 30px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+    transition: background-color 0.3s, transform 0.3s;
+    background-color: var(--card-bg);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.job-item:hover, .edu-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    background-color: var(--border-color);
+}
+
+.job-title, .edu-title {
+    font-size: 1.3em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.job-item ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.job-item li {
+    margin-bottom: 8px;
+    font-size: 0.95em;
+    position: relative;
+    padding-left: 15px;
+}
+
+.job-item li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* Skill Tags (Pill Shape) */
+.skills-section ul, .cert-lang-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+}
+
+.skills-section li, .cert-lang-section li {
+    background-color: var(--card-bg);
+    display: inline-block;
+    padding: 8px 12px;
+    margin: 5px 8px 5px 0;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s, transform 0.2s;
+}
+
+.skills-section li:hover, .cert-lang-section li:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: scale(1.05);
+}
+
+.language-item {
+    background-color: var(--card-bg);
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.language-item .level {
+    color: var(--secondary-text);
+    font-weight: 400;
+    margin-left: 5px;
+}
+
+/* ======================================================= */
+/* DARK MODE TOGGLE (MODERN & GLOWING) */
+/* ======================================================= */
+#dark-mode-toggle {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--primary-color);
+    font-size: 1.4em;
+    cursor: pointer;
+    box-shadow: var(--floating-shadow);
+    transition: all 0.3s ease-in-out;
+    z-index: 1000;
+}
+
+#dark-mode-toggle:hover {
+    transform: scale(1.05) translateY(-2px);
+    color: white;
+    background-color: var(--primary-color);
+    box-shadow: 0 0 20px var(--primary-color);
+}
+
+/* ======================================================= */
+/* PET ANIMASI (3D & INTERAKTIF) */
+/* ======================================================= */
+#pet-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+#pet-icon {
+    font-size: 3em;
+    color: var(--pet-bg);
+    background-color: var(--pet-primary);
+    width: 65px;
+    height: 65px;
+    line-height: 65px;
+    text-align: center;
+    border-radius: 50%;
+    box-shadow: var(--floating-shadow), 0 0 15px var(--pet-glow);
+    animation: petFloat 3s infinite ease-in-out;
+    transform: translateZ(0);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#pet-icon:hover {
+    transform: scale(1.1) rotateY(15deg);
+    box-shadow: var(--floating-shadow), 0 0 25px var(--pet-glow), 0 0 50px var(--pet-glow);
+}
+
+#pet-speech-bubble {
+    position: absolute;
+    bottom: 85px;
+    right: 75px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    padding: 12px 18px;
+    border-radius: 20px;
+    box-shadow: var(--floating-shadow);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+    font-size: 0.9em;
+    width: 220px;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+#pet-speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: 20px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid var(--card-bg);
+}
+
+/* Animasi */
+@keyframes petFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.02); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* BUKU TAMU CARD STYLING */
+.guestbook-card {
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border-color);
+    margin-bottom: 40px;
+    background-color: var(--card-bg);
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    font-family: inherit;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-sizing: border-box;
+}
+
+.submit-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.entry-item {
+    background-color: var(--card-bg);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 3px solid var(--primary-color);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.entry-name {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* Animasi Scroll: Fade-in saat elemen terlihat (Diatur oleh JS) */
+.section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Media Queries (Responsive) */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .header {
+        margin: 0 -15px;
+        padding: 40px 15px 30px 15px;
+    }
+
+    .header h1 { font-size: 2.5em; }
+    .side-by-side-section { flex-direction: column; gap: 20px; }
+    
+    #dark-mode-toggle { top: 15px; right: 15px; width: 40px; height: 40px; }
+    #pet-container { bottom: 15px; right: 15px; }
+    #pet-icon { font-size: 2.5em; width: 55px; height: 55px; line-height: 55px; }
+    #pet-speech-bubble { bottom: 70px; right: 55px; width: 180px; }
+}
